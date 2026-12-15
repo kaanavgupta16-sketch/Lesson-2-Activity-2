@@ -8,6 +8,7 @@
 
 
     <body>
+    <p id="button"></p>
         <button onclick="my_numbers(8)">Execute JS function</button>
         <script>
             function my_numbers(x) {
@@ -17,7 +18,9 @@
                 else {
                     document.write("odd number")
                 }
+                
             }
+            document.getElementById("button").innerHTML="ODD OR EVEN"
         </script>
     </body>
 

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Superhero Power Cards</title>
+
+    <style>
+        body {
+
+            text-align: center;
+            padding: 40px;
+            margin: 0;
+        }
+
+        button {
+            background-color: #ff9f1c;
+            color: #111111;
+            border: 2px solid #ffe66d;
+            padding: 14px 28px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ffbf69;
+        }
+
+        p {
+            color: #e2e8f0;
+            margin: 16px auto;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .hero-card {
+            background-color: #0f172a;
+            border: 3px solid #38bdf8;
+            border-radius: 16px;
+            width: 230px;
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #f8fafc;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 8px;
+        }
+
+        .hero-mission {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .hero-power {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="showHeroes()">Show Superheroes</button>
+
+    <p>
+        Click the button to create superhero objects using JavaScript classes.
+    </p>
+
+    <h1>My Superhero Power Cards</h1>
+
+    <div class="card-container" id="heroCards"></div>
+
+    <script>
+        // What is a Class?
+        // A class is a blueprint used to create objects.
+
+        class Superhero {
+
+            // Constructor
+            constructor(name, mission, power) {
+
+                // The this keyword stores values inside the object
+                this.name = name;
+                this.mission = mission;
+                this.power = power;
+            }
+
+            // Class Method
+            describeHero() {
+                return "<div class='hero-card'>" +
+                    "<p class='hero-name'>" + this.name + "</p>" +
+                    "<p class='hero-mission'>Mission: " + this.mission + "</p>" +
+                    "<p class='hero-power'>Power: " + this.power + "</p>" +
+                    "</div>";
+            }
+        }
+
+        function showHeroes() {
+
+            // Creating Objects
+            let hero1 = new Superhero(
+                "Captain Code",
+                "Fix broken programs and save the coding world.",
+                "Debugging errors"
+            );
+
+            let hero2 = new Superhero(
+                "Pixel Flash",
+                "Build colourful websites in seconds.",
+                "Super speed design"
+            );
+
+            let hero3 = new Superhero(
+                "Logic Girl",
+                "Use logic to solve tricky challenges.",
+                "Smart problem-solving"
+            );
+
+            let hero4 = new Superhero(
+                "Data Knight",
+                "Keep important information safe.",
+                "Data protection"
+            );
+
+            document.getElementById("heroCards").innerHTML =
+                hero4.describeHero() +
+                hero3.describeHero() +
+                hero2.describeHero() +
+                hero1.describeHero();
+        }
+    </script>
+
+</body>
+
+</html>
