@@ -124,15 +124,7 @@
     showTasks("timeResult", "Minutes needed: ");
   }
 
-  // Sort A to Z by name
-  function sortAZ() {
-    items.sort(function(a, b) {
-      if (a.name.toLowerCase() < b.name.toLowerCase()) return -1;
-      if (a.name.toLowerCase() > b.name.toLowerCase()) return 1;
-      return 0;
-    });
-    showTasks("taskResult", "A to Z: ");
-  }
+ 
 
   // Sort Z to A by name using reverse()
   function sortZA() {
@@ -141,21 +133,7 @@
     showTasks("taskResult", "Z to A: ");
   }
 
-  // Sort shortest time first
-  function sort() {
-    items.sort(function(a, b) {
-      return a.minutes - b.minutes;
-    });
-    showTasks("timeResult", "Shortest tasks first: ");
-  }
 
-  // Sort longest time first
-  function sort() {
-    items.sort(function(a, b) {
-      return b.minutes - a.minutes;
-    });
-    showTasks("timeResult", "Longest tasks first: ");
-  }
 
   // Use map() to make a new list of labels
   function addLabel() {
