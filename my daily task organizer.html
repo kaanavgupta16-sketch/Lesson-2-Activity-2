@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Daily Task Organizer</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+  <style>
+    body { background: lavender; }
+    h1, h3 { color: darkviolet; }
+    .box { background: white; color: darkviolet; }
+  </style>
+</head>
+
+<body>
+<div class="container py-4">
+
+  <h1 class="mb-1">My Daily Task Organizer</h1>
+  <p class="text-muted mb-4">Add, sort, and label your daily tasks using JavaScript!</p>
+
+  <!-- ADD A NEW TASK -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Add a Task</h3>
+      <input id="taskName" type="text" class="form-control mb-2" placeholder="Task name (example: Piano)">
+      <input id="taskMinutes" type="number" class="form-control mb-2" placeholder="Minutes (example: 15)">
+      <button class="btn btn-success" onclick="addTask()">Add Task</button>
+    </div>
+  </div>
+
+  <!-- TOPIC 1 & 2: sort() and reverse() -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Sort by Task Name</h3>
+      <button class="btn btn-primary mr-2" onclick="sortAZ()">Sort A to Z</button>
+      <button class="btn btn-primary" onclick="sortZA()">Sort Z to A</button>
+      <div id="taskResult" class="box p-3 mt-3 rounded"></div>
+    </div>
+  </div>
+
+  <!-- TOPIC 3: sort() with compare function -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Sort by Time Needed</h3>
+      <button class="btn btn-primary mr-2" onclick="sortShortest()">Shortest First</button>
+      <button class="btn btn-primary" onclick="sortLongest()">Longest First</button>
+      <div id="timeResult" class="box p-3 mt-3 rounded"></div>
+    </div>
+  </div>
+
+  <!-- TOPIC 4: map() -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h3 class="card-title">Label Every Task Time</h3>
+      <button class="btn btn-primary" onclick="addLabel()">Add Minutes Label</button>
+      <div id="labelResult" class="box p-3 mt-3 rounded"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // Each item has both a task name and minutes together
+  var items = [
+    { name: "Homework", minutes: 30 },
+    { name: "Breakfast", minutes: 15 },
+    { name: "Exercise", minutes: 20 },
+    { name: "Reading", minutes: 25 },
+    { name: "Packing Bag", minutes: 10 }
+  ];
+
+  // Show the tasks when the page opens
+  showTasks("taskResult", "Tasks: ");
+  showTasks("timeResult", "Minutes needed: ");
+  document.getElementById("labelResult").textContent = "Press the button above!";
+
+  // Helper function to print tasks and a Delete button
+  function showTasks(boxId, heading) {
+    var box = document.getElementById(boxId);
+    box.innerHTML = ""; // clear old text
+
+    var title = document.createElement("p");
+    title.textContent = heading;
+    box.appendChild(title);
+
+    for (var i = 0; i < items.length; i++) {
+      var line = document.createElement("div");
+      line.className = "mb-1";
+      line.textContent = items[i].name + " (" + items[i].minutes + "m) ";
+
+      var delBtn = document.createElement("button");
+      delBtn.className = "btn btn-sm btn-outline-danger ml-2";
+      delBtn.textContent = "Delete";
+      delBtn.setAttribute("data-index", i);
+      delBtn.onclick = function() {
+        var idx = Number(this.getAttribute("data-index"));
+        items.splice(idx, 1);
+        showTasks("taskResult", "Tasks: ");
+        showTasks("timeResult", "Minutes needed: ");
+      };
+
+      line.appendChild(delBtn);
+      box.appendChild(line);
+    }
+  }
+
+  // Add a new task from the input boxes
+  function addTask() {
+    var nameInput = document.getElementById("taskName");
+    var minInput = document.getElementById("taskMinutes");
+
+    var name = nameInput.value.trim();
+    var mins = Number(minInput.value);
+
+    if (name === "" || mins <= 0) {
+      alert("Please type a task name and a number of minutes!");
+      return;
+    }
+
+    items.push({ name: name, minutes: mins });
+    nameInput.value = "";
+    minInput.value = "";
+
+    showTasks("taskResult", "Tasks: ");
+    showTasks("timeResult", "Minutes needed: ");
+  }
+
+  // Sort A to Z by name
+  function sortAZ() {
+    items.sort(function(a, b) {
+      if (a.name.toLowerCase() < b.name.toLowerCase()) return -1;
+      if (a.name.toLowerCase() > b.name.toLowerCase()) return 1;
+      return 0;
+    });
+    showTasks("taskResult", "A to Z: ");
+  }
+
+  // Sort Z to A by name using reverse()
+  function sortZA() {
+    sortAZ();
+    items.reverse();
+    showTasks("taskResult", "Z to A: ");
+  }
+
+  // Sort shortest time first
+  function sort() {
+    items.sort(function(a, b) {
+      return a.minutes - b.minutes;
+    });
+    showTasks("timeResult", "Shortest tasks first: ");
+  }
+
+  // Sort longest time first
+  function sort() {
+    items.sort(function(a, b) {
+      return b.minutes - a.minutes;
+    });
+    showTasks("timeResult", "Longest tasks first: ");
+  }
+
+  // Use map() to make a new list of labels
+  function addLabel() {
+    var labelledMinutes = items.map(function(item) {
+      return item.name + " - " + item.minutes + " minutes";
+    });
+    document.getElementById("labelResult").textContent =
+      "Labelled times: " + labelledMinutes.join(", ");
+  }
+</script>
+
+</body>
+</html>
