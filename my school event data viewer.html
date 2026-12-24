@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>School Event Data Viewer</title>
+ 
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f7ff;
+      color: #222222;
+      text-align: center;
+    }
+ 
+    .event-card {
+      width: 520px;
+      background-color: white;
+      border: 3px solid #3b82f6;
+      border-radius: 18px;
+      margin: 40px auto;
+      padding: 25px;
+      box-shadow: 0 0 18px #93c5fd;
+    }
+ 
+    h1 {
+      color: #1d4ed8;
+    }
+ 
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+ 
+    button:hover {
+      background-color: #1e40af;
+    }
+ 
+    .info-box {
+      background-color: #eff6ff;
+      border: 2px dashed #60a5fa;
+      border-radius: 12px;
+      margin-top: 18px;
+      padding: 15px;
+      text-align: left;
+      line-height: 1.7;
+    }
+ 
+    #loadStatus {
+      color: #16a34a;
+      font-weight: bold;
+      font-size: 18px;
+    }
+ 
+    #dataOutput {
+      color: #7c2d12;
+      font-size: 14px;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+ 
+<body>
+ 
+  <div class="event-card">
+ 
+    <h1>School Event Data Viewer</h1>
+ 
+    <p>
+      Click the button to load school event details using JSON and asynchronous JavaScript.
+    </p>
+ 
+    <button onclick="displayEvent()">Load Event Details</button>
+ 
+    <div class="info-box">
+      <h2>Loading Status</h2>
+      <p id="loadStatus">Waiting to load event data...</p>
+    </div>
+ 
+    <div class="info-box">
+      <h2>Event Details</h2>
+      <p id="detailsBox"></p>
+    </div>
+ 
+    <div class="info-box">
+      <h2>JSON Text Output</h2>
+      <p id="dataOutput"></p>
+    </div>
+ 
+  </div>
+ 
+  <script>
+ 
+    // Callback function
+    function updateStatus(message) {
+      document.getElementById("loadStatus").innerHTML = message;
+    }
+ 
+    // Promise in JavaScript
+    function getEventData(callback) {
+ 
+      callback("Loading school event data... Please wait.");
+ 
+      return new Promise(function(resolve) {
+ 
+        // Asynchronous JavaScript using setTimeout()
+        setTimeout(function() {
+ 
+          // JSON data
+          let eventInfo = {
+            eventName: "Annual Sports Day",
+            date: "15 September 2026",
+            time: "9:00 AM",
+            venue: "School Playground",
+            coordinator: "Mr. Rahul",
+            participants: 150,
+            isRegistrationOpen: true
+          };
+ 
+          resolve(eventInfo);
+ 
+        }, 2000);
+      });
+    }
+ 
+    // async/await in JavaScript
+    async function displayEvent() {
+ 
+      let result = await getEventData(updateStatus);
+ 
+      document.getElementById("loadStatus").innerHTML = "Event data loaded successfully!";
+ 
+      // JSON.stringify()
+      let jsonString = JSON.stringify(result);
+ 
+      // JSON.parse()
+      let finalEvent = JSON.parse(jsonString);
+ 
+      // String concatenation to build the final display message
+      let message = "";
+      message = message + "Event Name: " + finalEvent.eventName + "<br>";
+      message = message + "Date: " + finalEvent.date + "<br>";
+      message = message + "Time: " + finalEvent.time + "<br>";
+      message = message + "Venue: " + finalEvent.venue + "<br>";
+      message = message + "Coordinator: " + finalEvent.coordinator + "<br>";
+      message = message + "Participants: " + finalEvent.participants + "<br>";
+ 
+    
+ 
+      document.getElementById("detailsBox").innerHTML = message;
+      document.getElementById("dataOutput").innerHTML = jsonString;
+    }
+ 
+  </script>
+ 
+</body>
+</html>
