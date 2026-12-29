@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Event Registration Form</title>
+ 
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7ff;
+      color: #222222;
+      text-align: left;
+    }
+ 
+    .card-wrapper {
+      width: 520px;
+      background-color: white;
+      border: 3px solid #3b82f6;
+      border-radius: 18px;
+      margin: 60px 0 40px 80px;
+      padding: 30px 35px;
+      box-shadow: 0 0 18px #93c5fd;
+    }
+ 
+    h1 {
+      color: #1d4ed8;
+      text-align: right;
+    }
+ 
+    p {
+      text-align: right;
+    }
+ 
+    label {
+      display: block;
+      text-align: right;
+      font-weight: bold;
+      margin-top: 14px;
+    }
+ 
+    input,
+    select {
+      width: 96%;
+      padding: 10px;
+      margin-top: 6px;
+      margin-left: 2%;
+      border: 2px solid #93c5fd;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+ 
+    button {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      padding: 12px 28px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 22px;
+      margin-left: 2%;
+    }
+ 
+    button:hover {
+      background-color: #1e40af;
+    }
+ 
+    #statusBox {
+      margin-top: 24px;
+      padding: 15px;
+      border-radius: 12px;
+      font-weight: bold;
+      line-height: 1.6;
+      text-align: center;
+    }
+ 
+    .ok-state {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 2px solid #22c55e;
+    }
+ 
+    .err-state {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 2px solid #ef4444;
+    }
+  </style>
+  vd dfd
+</head>
+ 
+<body>
+ 
+  <div class="card-wrapper">
+ 
+    <h1>Event Registration Form</h1>
+ 
+    <p>
+      Fill in the form to register for the school event and generate your event pass.
+    </p>
+ 
+    <form id="signupForm">
+ 
+      <label for="applicantName">Student Name</label>
+      <input
+        type="text"
+        id="applicantName"
+        required
+        minlength="3"
+        placeholder="Enter your name"
+      >
+ 
+      <label for="contactMail">Email Address</label>
+      <input
+        type="email"
+        id="contactMail"
+        required
+        placeholder="Enter your email"
+      >
+ 
+      <label for="userAge">Age</label>
+      <input
+        type="number"
+        id="userAge"
+        required
+        min="8"
+        max="18"
+        placeholder="Enter your age"
+      >
+ 
+      <label for="activityChoice">Choose Event</label>
+      <select id="activityChoice" required>
+        <option value="">Select an event</option>
+        <option value="physics">Science Fair</option>
+        <option value="Coding Workshop">Coding Workshop</option>
+        <option value="Art Competition">Art Competition</option>
+        <option value="Sports Day">Sports Day</option>
+      </select>
+ 
+      <button type="button" onclick="processEntry()">Register Now</button>
+ 
+    </form>
+ 
+    <div id="statusBox">
+      Waiting for registration...
+    </div>
+ 
+  </div>
+ 
+  <script>
+    function processEntry() {
+ 
+      let regForm = document.getElementById("signupForm");
+      let messageArea = document.getElementById("statusBox");
+ 
+      try {
+ 
+
+        // Accessing Form Data
+        let fullName = document.getElementById("applicantName").value;
+        let mailAddress = document.getElementById("contactMail").value;
+        let yearsOld = Number(document.getElementById("userAge").value);
+        let pickedActivity = document.getElementById("activityChoice").value;
+ 
+        // Writing Validation Conditions
+        if (fullName.length < 3) {
+          throw "Name must have at least 3 characters.";
+        }
+ 
+        if (yearsOld < 8 || yearsOld > 18) {
+          throw "Age must be between 8 and 18.";
+        }
+ 
+        if (pickedActivity === "") {
+          throw "Please select an event.";
+        }
+ 
+        // DOM Feedback before timer
+        messageArea.className = "";
+        messageArea.innerHTML = "Checking your registration details...";
+ 
+        // Timers and Random Numbers
+        setTimeout(function() {
+          let ticketCode = Math.floor(Math.random() * 9000) + 1000;
+ 
+          messageArea.className = "ok-state";
+   
+            "Registration Successful!<br>" +
+            "Student Name: " + fullName + "<br>" +
+            "Email: " + mailAddress + "<br>" +
+            "Age: " + yearsOld + "<br>" +
+
+            "Your Event Pass Number: EVT-" + ticketCode;
+        }, 2000);
+ 
+      } catch (err) {
+ 
+        // DOM Feedback for errors
+        messageArea.className = "err-state";
+ 
+        if (err !== undefined) {
+          messageArea.innerHTML = "Registration failed: " + err;
+        } else {
+          messageArea.innerHTML = "Please complete all required fields correctly.";
+        }
+      }
+    }
+  </script>
+ 
+</body>
+</html>
