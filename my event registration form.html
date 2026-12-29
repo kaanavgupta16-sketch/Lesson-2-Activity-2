@@ -6,34 +6,23 @@
   <style>
     body {
       font-family: Arial, sans-serif;
-      background-color: #f4f7ff;
-      color: #222222;
+      background-color: lightblue;
+      color: #2224;
       text-align: left;
     }
  
-    .card-wrapper {
-      width: 520px;
-      background-color: white;
-      border: 3px solid #3b82f6;
-      border-radius: 18px;
-      margin: 60px 0 40px 80px;
-      padding: 30px 35px;
-      box-shadow: 0 0 18px #93c5fd;
-    }
  
     h1 {
-      color: #1d4ed8;
-      text-align: right;
+      color: #1d4ed7;
+    
     }
  
-    p {
-      text-align: right;
-    }
+
  
     label {
-      display: block;
-      text-align: right;
-      font-weight: bold;
+ 
+      text-align: left;
+      font-weight: italic;
       margin-top: 14px;
     }
  
@@ -167,7 +156,7 @@
           throw "Name must have at least 3 characters.";
         }
  
-        if (yearsOld < 8 || yearsOld > 18) {
+        if (yearsOld < 18 || yearsOld >80 ) {
           throw "Age must be between 8 and 18.";
         }
  
