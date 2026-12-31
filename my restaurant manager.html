@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Susan's Restaurant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #1f1f1f;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b35;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff6b35;
+        }
+
+        /* Banner Image Section */
+        .banner {
+            background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80');
+                             
+            background-size: cover;
+            background-position: center;
+            height: 88vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .banner h1 {
+            font-size: 52px;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            color: #f0f0f0;
+        }
+
+        /* Order Input Box */
+        .order-box {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .order-box input {
+            flex: 1;
+            padding: 14px 18px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .order-box button {
+            padding: 14px 24px;
+            font-size: 16px;
+            background-color: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+
+        /* Status Message */
+        #order-status {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd166;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">Susan's Restaurant</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Banner Image Section -->
+    <section class="banner">
+        <h1>Welcome to Susan's Restaurant</h1>
+        <p>Fresh ingredients, delicious flavors, served daily.</p>
+
+        <!-- Order Input with Placeholder -->
+        <div class="order-box">
+            <input 
+                type="text" 
+                id="order-input" 
+                placeholder="Write what you want to order..."
+            >
+            <button onclick="placeOrder()">Order Now</button>
+        </div>
+
+        <!-- Message displayed by setTimeout -->
+        <div id="order-status"></div>
+    </section>
+
+    <script>
+        function placeOrder() {
+            const input = document.getElementById('order-input');
+            const status = document.getElementById('order-status');
+            const orderText = input.value.trim();
+
+            if (orderText === '') {
+                status.textContent = 'Please type something you want to order first!';
+                return;
+            }
+
+            // Show immediate feedback
+            status.textContent = `Processing your order for "${orderText}"...`;
+
+            // Use setTimeout to simulate order confirmation after 2 seconds
+            setTimeout(() => {
+                // Generate a random time between 10 and 30 minutes
+                const readyMinutes = Math.floor(Math.random() * 21) + 10;
+
+                status.textContent = `Thank you! Your order for "${orderText}" has been received and will be ready in about ${readyMinutes} minutes.`;
+                input.value = '';
+            }, 2000);
+        }
+    </script>
+
+</body>
+</html>
